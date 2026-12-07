@@ -8,7 +8,6 @@ import LearningJourney from '../pages/LearningJourney'
 import NotFound from '../pages/NotFound'
 import ProjectDetail from '../pages/ProjectDetail'
 import Projects from '../pages/Projects'
-import Skills from '../pages/Skills'
 
 export default function AppRoutes() {
   return (
@@ -17,7 +16,7 @@ export default function AppRoutes() {
         <Route element={<MainLayout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
-          <Route path="skills" element={<Skills />} />
+          <Route path="skills" element={<Navigate to="/about#skills" replace />} />
           <Route path="projects" element={<Projects />} />
           <Route path="projects/:projectId" element={<ProjectDetail />} />
           <Route path="ba-documents" element={<Documents />} />

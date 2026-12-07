@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 type SectionTitleProps = {
-  eyebrow: string
+  eyebrow?: string
   title: string
   accent?: string
   description?: string
@@ -22,7 +22,7 @@ export default function SectionTitle({
   return (
     <div className={`section-heading ${className}`.trim()}>
       <div>
-        <p className="eyebrow"><span className="eyebrow-line" /> {eyebrow}</p>
+        {eyebrow && <p className="eyebrow"><span className="eyebrow-line" /> {eyebrow}</p>}
         <h2>{title}{accent && <><br /><span>{accent}</span></>}</h2>
       </div>
       {description && <p className={descriptionClassName}>{description}</p>}

@@ -1,57 +1,54 @@
 export type LearningState = 'Nền tảng' | 'Đã học' | 'Đang học' | 'Dự định học'
 
-export const skillGroups = [
-  {
-    title: 'Phân tích nghiệp vụ',
-    description: 'Các kiến thức đã học và thực hành qua bài tập, dự án học tập.',
-    skills: [
-      { name: 'Phân tích yêu cầu', state: 'Đã học' },
-      { name: 'Yêu cầu chức năng', state: 'Đã học' },
-      { name: 'Yêu cầu phi chức năng', state: 'Đã học' },
-      { name: 'User Story & Acceptance Criteria', state: 'Đã học' },
-      { name: 'Use Case & Activity Diagram', state: 'Đã học' },
-      { name: 'Luồng quy trình nghiệp vụ', state: 'Đã học' },
-      { name: 'Test Case cơ bản', state: 'Đã học' },
-    ],
-  },
-  {
-    title: 'Nền tảng kỹ thuật',
-    description: 'Kiến thức nền tảng từ chương trình Kỹ thuật phần mềm; tiếp tục củng cố.',
-    skills: [
-      { name: 'Vòng đời phát triển phần mềm', state: 'Nền tảng' },
-      { name: 'Agile / Scrum cơ bản', state: 'Đã học' },
-      { name: 'Khái niệm Frontend & Backend', state: 'Nền tảng' },
-      { name: 'Khái niệm REST API', state: 'Đã học' },
-      { name: 'Khái niệm cơ sở dữ liệu', state: 'Đã học' },
-      { name: 'SQL cơ bản', state: 'Đã học' },
-    ],
-  },
-  {
-    title: 'Công cụ',
-    description: 'Chưa xác nhận công cụ đã sử dụng; sẽ cập nhật sau khi có trải nghiệm thực tế.',
-    skills: [
-      { name: 'Công cụ vẽ sơ đồ', state: 'Đã học' },
-      { name: 'Figma', state: 'Đã học' },
-      { name: 'Git / GitHub', state: 'Đã học' },
-      { name: 'Postman', state: 'Đã học' },
-      { name: 'Jira / Trello', state: 'Dự định học' },
-    ],
-  },
-  {
-    title: 'Kỹ năng mềm',
-    description: 'Các năng lực được quan tâm; sẽ bổ sung ví dụ thực tế trước khi tự đánh giá.',
-    skills: [
-      { name: 'Giao tiếp', state: undefined },
-      { name: 'Tư duy phản biện', state: undefined },
-      { name: 'Giải quyết vấn đề', state: undefined },
-      { name: 'Làm việc nhóm', state: undefined },
-    ],
-  },
-] satisfies {
+export type SkillToolId = 'figma' | 'drawio' | 'word' | 'postman' | 'github'
+
+export type SkillGroup = {
   title: string
   description: string
-  skills: { name: string; state?: LearningState }[]
-}[]
+  variant: 'featured' | 'tools' | 'knowledge' | 'soft'
+  skills: { name: string; tool?: SkillToolId }[]
+}
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: 'Kỹ năng phân tích nghiệp vụ',
+    description: 'Các kỹ năng cốt lõi trong việc làm rõ yêu cầu và mô tả giải pháp.',
+    variant: 'featured',
+    skills: [
+      { name: 'Phân tích yêu cầu' },
+      { name: 'Xác định yêu cầu chức năng và phi chức năng' },
+      { name: 'User Story & Acceptance Criteria' },
+      { name: 'Use Case Diagram' },
+      { name: 'Activity Diagram' },
+      { name: 'Phân tích quy trình nghiệp vụ' },
+      { name: 'Viết Test Case cơ bản' },
+    ],
+  },
+  {
+    title: 'Công cụ hỗ trợ BA',
+    description: 'Công cụ hỗ trợ thiết kế, mô hình hóa, kiểm thử và cộng tác.',
+    variant: 'tools',
+    skills: [
+      { name: 'Figma', tool: 'figma' },
+      { name: 'Draw.io', tool: 'drawio' },
+      { name: 'Microsoft Word', tool: 'word' },
+      { name: 'Postman', tool: 'postman' },
+      { name: 'GitHub', tool: 'github' },
+    ],
+  },
+  {
+    title: 'Kỹ năng bổ trợ',
+    description: 'Năng lực hỗ trợ làm việc hiệu quả với nhóm và các bên liên quan.',
+    variant: 'soft',
+    skills: [
+      { name: 'Giao tiếp' },
+      { name: 'Làm việc nhóm' },
+      { name: 'Tư duy phân tích' },
+      { name: 'Giải quyết vấn đề' },
+      { name: 'Tự học và nghiên cứu' },
+    ],
+  },
+]
 
 export const coreCapabilities = [
   {

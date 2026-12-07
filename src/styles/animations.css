@@ -54,6 +54,11 @@
   100% { opacity: 0; transform: translateY(8px); }
 }
 
+@keyframes portfolio-background-drift {
+  0% { background-position: 0% 0%, 100% 0%, 0% 100%, center; }
+  100% { background-position: 15% 16%, 84% 12%, 18% 83%, center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;

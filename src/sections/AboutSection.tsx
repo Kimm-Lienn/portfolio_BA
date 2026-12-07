@@ -1,7 +1,6 @@
 import { Circle, Layers, Sparkles } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionTitle from '../components/SectionTitle'
-import { profile } from '../data/profile'
 
 export default function AboutSection() {
   return (
@@ -38,11 +37,6 @@ export default function AboutSection() {
             <div><span className="value-icon value-icon-cyan"><Sparkles size={15} /></span><span><strong>Tinh thần học hỏi</strong><small>Sẵn sàng học và tiếp nhận phản hồi</small></span></div>
           </div>
         </Reveal>
-      </div>
-      <div className="content-width about-facts">
-        <div className="fact-card"><span>01</span><p>Học vấn</p><strong>{profile.academicStatus}</strong><small>{profile.major} · {profile.university}</small></div>
-        <div className="fact-card"><span>02</span><p>Đang tìm hiểu</p><strong>Phân tích nghiệp vụ IT</strong><small>Yêu cầu & nhu cầu người dùng</small></div>
-        <div className="fact-card"><span>03</span><p>Học qua thực hành</p><strong>Dự án học tập</strong><small>Thực hành, nhìn lại, cải thiện</small></div>
       </div>
     </section>
   )
