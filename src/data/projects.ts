@@ -3,8 +3,8 @@ export const project = {
   name: 'EcoBook',
   type: 'Dự án học tập · Nhà sách trực tuyến',
   summary:
-    'Một website bán sách trực tuyến được thực hiện trong quá trình học. Hồ sơ phân tích tập trung vào cách nhìn bài toán mua sách từ góc độ nghiệp vụ.',
-  tags: ['Quy trình nghiệp vụ', 'Yêu cầu', 'Hành trình người dùng'],
+    'Website bán sách trực tuyến với React, Spring Boot và MariaDB. Case Study làm rõ phạm vi, Actor, quy tắc nghiệp vụ, quy trình mua hàng và mô hình hóa hệ thống.',
+  tags: ['Business Analysis', 'UML', 'Quy trình mua hàng'],
   challenge:
     'Người đọc cần tìm được cuốn sách phù hợp và hiểu rõ các bước từ lúc chọn sách đến khi hoàn tất yêu cầu mua. Phạm vi và chi tiết chức năng cần được xác nhận cùng các bên liên quan.',
   objective:

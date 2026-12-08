@@ -31,12 +31,12 @@ export default function ProjectCard() {
         </div>
         <div className="project-focus">
           <span className="focus-line" />
-          <p><strong>Góc nhìn BA</strong> Làm rõ hành trình mua sách và những câu hỏi cần xác nhận trước khi chốt yêu cầu.</p>
+          <p><strong>Góc nhìn BA</strong> Phân tích Actor, quy tắc nghiệp vụ, hành trình mua hàng và mô hình hệ thống dựa trên tài liệu dự án.</p>
         </div>
         <Link className="button button-dark" to={`/projects/${project.id}`}>
           Xem phân tích chi tiết <ArrowRight size={16} />
         </Link>
-        <p className="project-disclaimer">Các luồng hiển thị là khung phân tích đề xuất, cần đối chiếu với sản phẩm học tập thực tế.</p>
+        <p className="project-disclaimer">Nội dung vai trò cá nhân cần được xác nhận trước khi hoàn thiện hồ sơ Case Study.</p>
       </div>
     </div>
   )

@@ -1,6 +1,5 @@
 import { motion, useReducedMotion, useSpring } from 'framer-motion'
 import {
-  ArrowRight,
   GraduationCap,
   Package,
   Sparkles,
@@ -84,7 +83,7 @@ export default function HeroSection() {
               transition={{ duration: 0.5, delay: 0.4 }}
             >
               <Link className="button button-primary" to="/projects">
-                Xem dự án <ArrowRight size={17} />
+                Xem dự án
               </Link>
               <CVStatusButton className="button button-outline" label="Tải CV" />
             </motion.div>
