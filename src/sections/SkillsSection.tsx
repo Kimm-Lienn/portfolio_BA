@@ -11,7 +11,6 @@ export default function SkillsSection() {
           <SectionTitle
             className="centered-heading"
             title="Kỹ năng & công cụ"
-            accent="cho IT Business Analyst Intern."
           />
         </Reveal>
         <div className="skill-grid">

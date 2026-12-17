@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import {
-  ArrowLeft, ArrowRight, BarChart3, BookOpen, Check, ChevronRight,
+  ArrowRight, BarChart3, BookOpen, Check, ChevronRight,
   ExternalLink, LockKeyhole, Search, ShieldCheck, ShoppingCart,
   Store, UserRound, UsersRound, X
 } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import { project } from '../data/projects'
 import useCaseImage from '../assets/ecobook/image1.jpg'
@@ -108,24 +108,7 @@ const lessons = [
 
 export default function ProjectDetail() {
   const { projectId } = useParams()
-  const [activeSection, setActiveSection] = useState('overview')
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null)
-
-  useEffect(() => {
-    const sections = ['overview', 'stakeholders', 'process', 'requirements', 'showcase']
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => Boolean(section))
-
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-      if (visible?.target.id) setActiveSection(visible.target.id)
-    }, { rootMargin: '-25% 0px -55%', threshold: [0.05, 0.25, 0.5] })
-
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     if (!lightbox) return
@@ -145,26 +128,6 @@ export default function ProjectDetail() {
 
   return (
     <div className="ecobook-case-study">
-      <nav className="ecobook-case-nav" aria-label="Mục lục Case Study EcoBook">
-        <div className="ecobook-case-nav-inner">
-          <Link className="ecobook-brand" to="/projects/ecobook" aria-label="EcoBook Case Study">
-            <span><BookOpen size={20} /></span>
-            <strong>EcoBook</strong>
-          </Link>
-          <div className="ecobook-case-links">
-          {[
-            ['overview', 'Tổng quan'],
-            ['stakeholders', 'Người dùng'],
-            ['process', 'Quy trình'],
-            ['requirements', 'Yêu cầu'],
-            ['showcase', 'Kết quả'],
-          ].map(([id, label]) => (
-            <a key={id} href={`#${id}`} className={activeSection === id ? 'active' : ''}>{label}</a>
-          ))}
-          </div>
-        </div>
-      </nav>
-
       <header className="ecobook-hero">
         <div className="ecobook-hero-orb orb-one" /><div className="ecobook-hero-orb orb-two" />
         <div className="ecobook-hero-dots hero-dots-top" aria-hidden="true" />
@@ -183,7 +146,6 @@ export default function ProjectDetail() {
         </svg>
         <div className="ecobook-container ecobook-hero-grid">
           <Reveal className="ecobook-hero-copy">
-            <Link className="ecobook-back" to="/projects"><ArrowLeft size={16} /> Quay lại dự án</Link>
             <div className="ecobook-hero-pills">
               <span>CASE STUDY</span>
               <span>• BUSINESS ANALYSIS</span>
@@ -191,8 +153,8 @@ export default function ProjectDetail() {
             <h1>EcoBook – <span>Phân tích nghiệp vụ</span> website bán sách trực tuyến</h1>
             <p>Case Study về hành trình mua sách, phân quyền người dùng, quy tắc nghiệp vụ và mô hình hóa hệ thống từ góc nhìn IT Business Analyst.</p>
             <div className="ecobook-hero-actions">
-              <a className="ecobook-primary-action" href="#overview">Khám phá ngay <ArrowRight size={18} /></a>
-              <a className="ecobook-secondary-action" href="#showcase"><ExternalLink size={16} /> Xem báo cáo dự án</a>
+              <a className="ecobook-primary-action" href="#overview">Khám phá ngay</a>
+              <a className="ecobook-secondary-action" href="#showcase">Xem báo cáo dự án</a>
             </div>
           </Reveal>
           <Reveal className="ecobook-hero-media" delay={0.08}>
@@ -212,7 +174,7 @@ export default function ProjectDetail() {
           <div className="ecobook-container">
             <Reveal>
               <div className="ecobook-section-heading"><span>01 · Project Overview</span><h2>Tổng quan dự án</h2></div>
-              <p className="ecobook-section-lead">EcoBook là website giới thiệu và bán sách trực tuyến gồm giao diện React, backend Spring Boot và cơ sở dữ liệu MariaDB. Dự án phục vụ mục đích học tập và trình diễn nghiệp vụ nhà sách.</p>
+              <p className="ecobook-section-lead">EcoBook là website giới thiệu và bán sách trực tuyến gồm giao diện React, backend Spring Boot và cơ sở dữ liệu MariaDB. Dự án phục vụ mục đích cho khách hàng tìm kiếm và mua đúng sách mình muốn.</p>
             </Reveal>
             <div className="ecobook-overview-grid">
               {overviewCards.map(([label, value], index) => (
@@ -344,7 +306,7 @@ export default function ProjectDetail() {
         <section className="ecobook-section" id="showcase">
           <div className="ecobook-container">
             <Reveal>
-              <div className="ecobook-section-heading"><span>06 · Project Showcase</span><h2>Giao diện và kết quả dự án</h2></div>
+              <div className="ecobook-section-heading"><span>06 · Project Showcase</span><h2>Kết quả dự án</h2></div>
             </Reveal>
             <div className="ecobook-gallery">
               {[
@@ -390,7 +352,6 @@ export default function ProjectDetail() {
       <footer className="ecobook-footer">
         <div className="ecobook-container ecobook-footer-inner">
           <div><BookOpen size={24} /><div><span>EcoBook</span><p>Business Analysis Case Study</p></div></div>
-          <Link className="ecobook-footer-link" to="/projects"><ArrowLeft size={16} /> Quay lại Portfolio</Link>
         </div>
       </footer>
 

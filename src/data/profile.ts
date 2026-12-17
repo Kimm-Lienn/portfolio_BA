@@ -22,7 +22,7 @@ export const profile = {
   email: 'kimmlienn04@gmail.com',
   linkedin: 'TODO: nhập URL hồ sơ LinkedIn',
   github: 'TODO: nhập URL hồ sơ GitHub',
-  cvPath: 'TODO: thêm CV vào public/ rồi nhập đường dẫn',
+  cvPath: '/CV_LeThiKimLien_BA_Intern.pdf',
   zalo: 'https://zalo.me/0966446193',
   zaloLabel: '0966446193',
   facebook: 'https://www.facebook.com/KimmLieenn04?locale=vi_VN',

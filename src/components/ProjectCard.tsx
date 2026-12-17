@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen } from 'lucide-react'
+import { BookOpen } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { project } from '../data/projects'
 
@@ -22,7 +22,7 @@ export default function ProjectCard() {
         <div className="visual-orbit orbit-project-two" />
       </div>
       <div className="project-details">
-        <div className="project-topline"><span className="project-number">01 / DỰ ÁN</span><span className="project-status"><i /> Dự án học tập</span></div>
+        <div className="project-topline"><span className="project-status"><i /> Dự án học tập</span></div>
         <h3>{project.name}</h3>
         <p className="project-subtitle">Website nhà sách trực tuyến</p>
         <p className="project-summary">{project.summary}</p>
@@ -31,12 +31,11 @@ export default function ProjectCard() {
         </div>
         <div className="project-focus">
           <span className="focus-line" />
-          <p><strong>Góc nhìn BA</strong> Phân tích Actor, quy tắc nghiệp vụ, hành trình mua hàng và mô hình hệ thống dựa trên tài liệu dự án.</p>
+          <p> Phân tích Actor, quy tắc nghiệp vụ, hành trình mua hàng và mô hình hệ thống dựa trên tài liệu dự án.</p>
         </div>
         <Link className="button button-dark" to={`/projects/${project.id}`}>
-          Xem phân tích chi tiết <ArrowRight size={16} />
+          Xem phân tích chi tiết
         </Link>
-        <p className="project-disclaimer">Nội dung vai trò cá nhân cần được xác nhận trước khi hoàn thiện hồ sơ Case Study.</p>
       </div>
     </div>
   )

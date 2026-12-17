@@ -26,10 +26,9 @@ export default function MainLayout() {
   const { pathname } = useLocation()
   const reduceMotion = useReducedMotion()
   const isHome = pathname === '/'
-  const isEcobook = pathname === '/projects/ecobook'
 
   return (
-    <div className={`site-shell${isHome ? '' : ' inner-page'}${isEcobook ? ' ecobook-page' : ''}`}>
+    <div className={`site-shell${isHome ? '' : ' inner-page'}`}>
       <ScrollToHash />
       <Navbar />
       <motion.main

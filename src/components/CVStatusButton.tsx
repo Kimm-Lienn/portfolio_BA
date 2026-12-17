@@ -70,8 +70,8 @@ export default function CVStatusButton({ className, label }: CVStatusButtonProps
               <p className="modal-context">Trạng thái tài liệu</p>
               <div className="modal-notice"><Sparkles size={16} /><span>HƯỚNG DẪN CẬP NHẬT TỆP</span></div>
               <div className="template-preview">
-                <p>CV chưa được thêm vào website. Sau khi chuẩn bị file, đặt PDF tại public/Kim-Lien-CV.pdf rồi cập nhật cvPath trong src/data/profile.ts để bật tải xuống.</p>
-                <div className="cv-file-hint"><Download size={17} /><span><strong>public/Kim-Lien-CV.pdf</strong><small>PDF · Thay bằng CV của bạn</small></span></div>
+                <p>CV chưa được thêm vào website. Sau khi chuẩn bị file, đặt PDF tại public/CV_LeThiKimLien_BA_Intern.pdf rồi cập nhật cvPath trong src/data/profile.ts để bật tải xuống.</p>
+                <div className="cv-file-hint"><Download size={17} /><span><strong>public/CV_LeThiKimLien_BA_Intern.pdf</strong><small>PDF · Thay bằng CV của bạn</small></span></div>
               </div>
               <div className="modal-actions">
                 <button className="button button-dark" type="button" onClick={() => setOpen(false)}>Đã hiểu <Check size={16} /></button>
