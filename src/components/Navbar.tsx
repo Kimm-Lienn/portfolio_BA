@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { navigation } from '../data/navigation'
 
@@ -9,7 +9,6 @@ export default function Navbar() {
   const headerRef = useRef<HTMLElement>(null)
   const menuToggleRef = useRef<HTMLButtonElement>(null)
   const location = useLocation()
-
   useEffect(() => {
     setMenuOpen(false)
   }, [location.pathname, location.hash])
@@ -87,7 +86,7 @@ export default function Navbar() {
           )
         })}
         <Link className="nav-cta" to="/contact" onClick={() => setMenuOpen(false)}>
-          Kết nối <ArrowUpRight size={15} />
+          Kết nối
         </Link>
       </nav>
     </header>

@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom'
 import { profile } from '../data/profile'
 import CVStatusButton from '../components/CVStatusButton'
 import HeroBackground from '../components/HeroBackground'
+import MiniPlanet from '../components/MiniPlanet'
 import avatarImage from '../assets/avatar.jpg'
 
 export default function HeroSection() {
@@ -101,7 +102,32 @@ export default function HeroSection() {
               onPointerMove={handlePointerMove}
               onPointerLeave={resetTilt}
             >
-              <div className="hero-portrait-orbit" aria-hidden="true" />
+              <div className="hero-portrait-orbit" aria-hidden="true">
+                <span className="hero-first-planet-orbit">
+                  <svg className="hero-mini-planet-path" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <MiniPlanet
+                      className="hero-mini-planet-motion"
+                      depthClassName="hero-mini-planet-depth hero-mini-planet-depth-first"
+                      idPrefix="hero-first-planet"
+                      path="M100 50 A50 50 0 1 0 0 50 A50 50 0 1 0 100 50"
+                      duration="12s"
+                      scale={0.22}
+                    />
+                  </svg>
+                </span>
+                <span className="hero-mini-planet-orbit">
+                  <svg className="hero-mini-planet-path" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <MiniPlanet
+                      className="hero-mini-planet-motion"
+                      depthClassName="hero-mini-planet-depth"
+                      idPrefix="hero-second-planet"
+                      path="M100 50 A50 50 0 1 1 0 50 A50 50 0 1 1 100 50"
+                      duration="10s"
+                      scale={0.22}
+                    />
+                  </svg>
+                </span>
+              </div>
               <div className="hero-orbit-labels" aria-hidden="true">
                 <span className="hero-orbit-node orbit-node-process"><Workflow size={17} /><span>Quy trình</span></span>
               </div>

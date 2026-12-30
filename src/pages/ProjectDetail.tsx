@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  ArrowRight, BarChart3, BookOpen, Check, ChevronRight,
+  ArrowRight, BarChart3, Check, ChevronRight,
   ExternalLink, LockKeyhole, Search, ShieldCheck, ShoppingCart,
   Store, UserRound, UsersRound, X
 } from 'lucide-react'
@@ -97,15 +97,6 @@ const limitations = [
   'Chưa có kiểm thử bảo mật hoặc quy trình sao lưu/khôi phục tự động.',
 ]
 
-const lessons = [
-  ['01', 'Phân tích nhu cầu người dùng', 'Xác định nhu cầu tìm kiếm, lựa chọn, mua hàng và quản trị từ góc nhìn thực tế.'],
-  ['02', 'Xác định Actor và phạm vi', 'Phân biệt rõ Guest, Customer và Admin để tránh gộp quyền hoặc quy trình.'],
-  ['03', 'Xây dựng Business Rules', 'Biến điều kiện nghiệp vụ thành quy tắc kiểm tra rõ ràng và có thể hiện thực.'],
-  ['04', 'Làm rõ yêu cầu hệ thống', 'Tách yêu cầu chức năng, phi chức năng và giới hạn mà tài liệu hỗ trợ.'],
-  ['05', 'Mô hình hóa bằng UML', 'Dùng Use Case và Activity để liên kết tác nhân, luồng chính và điểm quyết định.'],
-  ['06', 'Liên kết nghiệp vụ và dữ liệu', 'Hiểu cách quy trình, trạng thái, giao dịch và ràng buộc dữ liệu hỗ trợ nhau.'],
-]
-
 export default function ProjectDetail() {
   const { projectId } = useParams()
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null)
@@ -147,8 +138,8 @@ export default function ProjectDetail() {
         <div className="ecobook-container ecobook-hero-grid">
           <Reveal className="ecobook-hero-copy">
             <div className="ecobook-hero-pills">
-              <span>CASE STUDY</span>
-              <span>• BUSINESS ANALYSIS</span>
+              <span>DỰ ÁN ĐIỂN HÌNH</span>
+              <span>• PHÂN TÍCH NGHIỆP VỤ</span>
             </div>
             <h1>EcoBook – <span>Phân tích nghiệp vụ</span> website bán sách trực tuyến</h1>
             <p>Case Study về hành trình mua sách, phân quyền người dùng, quy tắc nghiệp vụ và mô hình hóa hệ thống từ góc nhìn IT Business Analyst.</p>
@@ -173,7 +164,7 @@ export default function ProjectDetail() {
         <section className="ecobook-section" id="overview">
           <div className="ecobook-container">
             <Reveal>
-              <div className="ecobook-section-heading"><span>01 · Project Overview</span><h2>Tổng quan dự án</h2></div>
+              <div className="ecobook-section-heading ecobook-overview-heading"><h2>01 · Tổng quan dự án</h2></div>
               <p className="ecobook-section-lead">EcoBook là website giới thiệu và bán sách trực tuyến gồm giao diện React, backend Spring Boot và cơ sở dữ liệu MariaDB. Dự án phục vụ mục đích cho khách hàng tìm kiếm và mua đúng sách mình muốn.</p>
             </Reveal>
             <div className="ecobook-overview-grid">
@@ -185,7 +176,7 @@ export default function ProjectDetail() {
             </div>
             <Reveal className="ecobook-goal-grid" delay={0.06}>
               <div><span><Store size={20} /></span><h3>Mục tiêu nghiệp vụ</h3><p>Giúp người đọc tìm và xem thông tin sách, lựa chọn mua hàng thuận tiện; hỗ trợ quản trị viên quản lý dữ liệu và hoạt động kinh doanh.</p></div>
-              <div><span><UsersRound size={20} /></span><h3>Vai trò cá nhân</h3><p>[Cần xác nhận và cập nhật]</p></div>
+              <div><span><UsersRound size={20} /></span><h3>Vai trò cá nhân</h3><p>Tham gia phân tích yêu cầu nghiệp vụ, xác định các nhóm người dùng, mô tả chức năng hệ thống và thiết kế sơ đồ Use Case.</p></div>
             </Reveal>
             <Reveal className="ecobook-context-grid">
               {[
@@ -201,7 +192,7 @@ export default function ProjectDetail() {
 
         <section className="ecobook-section ecobook-section-tint" id="stakeholders">
           <div className="ecobook-container">
-            <Reveal><div className="ecobook-section-heading"><span>02 · Stakeholder & User Analysis</span><h2>Ba nhóm người dùng chính</h2></div></Reveal>
+            <Reveal><div className="ecobook-section-heading"><span>02 · Phân tích bên liên quan và người dùng</span><h2>Ba nhóm người dùng chính</h2></div></Reveal>
             <div className="ecobook-stakeholder-grid">
               {stakeholders.map((stakeholder, index) => {
                 const Icon = stakeholder.icon
@@ -223,7 +214,7 @@ export default function ProjectDetail() {
         <section className="ecobook-section" id="process">
           <div className="ecobook-container">
             <Reveal>
-              <div className="ecobook-section-heading"><span>03 · Business Process</span><h2>Hành trình mua sách tổng quan</h2></div>
+              <div className="ecobook-section-heading"><span>03 · Quy trình nghiệp vụ</span><h2>Hành trình mua sách tổng quan</h2></div>
               <p className="ecobook-section-lead">Sơ đồ mô tả hành trình từ truy cập website đến theo dõi đơn hàng, làm rõ bước chuyển từ Guest sang Customer trước khi đặt hàng.</p>
             </Reveal>
             <Reveal className="ecobook-process-wrap">
@@ -244,7 +235,7 @@ export default function ProjectDetail() {
             </Reveal>
 
             <Reveal>
-              <div className="ecobook-subheading"><span>04 · Business Rules</span><h2>Quy tắc nghiệp vụ chọn lọc</h2></div>
+              <div className="ecobook-subheading"><span>04 · Quy tắc nghiệp vụ</span><h2>Quy tắc nghiệp vụ chọn lọc</h2></div>
               <div className="ecobook-rules-grid">
                 {businessRules.map(([code, title, description]) => (
                   <article className="ecobook-rule-card" key={code}><span>{code}</span><h3>{title}</h3><p>{description}</p></article>
@@ -257,7 +248,7 @@ export default function ProjectDetail() {
         <section className="ecobook-section ecobook-section-tint" id="requirements">
           <div className="ecobook-container">
             <Reveal>
-              <div className="ecobook-section-heading"><span>05 · Requirements & Modeling</span><h2>Yêu cầu và mô hình hệ thống</h2></div>
+              <div className="ecobook-section-heading"><span>05 · Yêu cầu và mô hình hóa</span><h2>Yêu cầu và mô hình hệ thống</h2></div>
             </Reveal>
             <div className="ecobook-requirement-layout">
               <Reveal className="ecobook-functional">
@@ -306,7 +297,7 @@ export default function ProjectDetail() {
         <section className="ecobook-section" id="showcase">
           <div className="ecobook-container">
             <Reveal>
-              <div className="ecobook-section-heading"><span>06 · Project Showcase</span><h2>Kết quả dự án</h2></div>
+              <div className="ecobook-section-heading"><span>06 · Minh họa dự án</span><h2>Kết quả dự án</h2></div>
             </Reveal>
             <div className="ecobook-gallery">
               {[
@@ -339,21 +330,9 @@ export default function ProjectDetail() {
               </Reveal>
             </div>
 
-            <Reveal>
-              <div className="ecobook-subheading ecobook-lessons-heading"><span>Lessons Learned</span><h2>Bài học rút ra</h2></div>
-              <div className="ecobook-lessons-grid">
-                {lessons.map(([number, title, text]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}
-              </div>
-            </Reveal>
           </div>
         </section>
       </main>
-
-      <footer className="ecobook-footer">
-        <div className="ecobook-container ecobook-footer-inner">
-          <div><BookOpen size={24} /><div><span>EcoBook</span><p>Business Analysis Case Study</p></div></div>
-        </div>
-      </footer>
 
       {lightbox && (
         <div className="ecobook-lightbox" role="dialog" aria-modal="true" aria-label={lightbox.title} onMouseDown={(event) => event.target === event.currentTarget && setLightbox(null)}>

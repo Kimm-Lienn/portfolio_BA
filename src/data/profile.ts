@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Kim Liên',
-  role: 'Intern IT Business Analyst',
-  positioning: 'Intern IT Business Analyst · Sinh viên Kỹ thuật phần mềm',
+  role: 'IT Business Analyst',
+  positioning: 'IT Business Analyst · Sinh viên Kỹ thuật phần mềm',
   headlineLines: ['IT', 'Business Analyst'],
   valueStatement: 'Kết nối nhu cầu nghiệp vụ với đội kỹ thuật bằng yêu cầu rõ ràng.',
   major: 'Kỹ thuật phần mềm',
@@ -9,7 +9,7 @@ export const profile = {
   quickFacts: [
     { label: 'Ngành', value: 'Kỹ thuật phần mềm', icon: 'graduation' },
     { label: 'Tình trạng', value: 'Sinh viên năm cuối', icon: 'clock' },
-    { label: 'Vị trí', value: 'Intern IT Business Analyst', icon: 'briefcase' },
+    { label: 'Vị trí', value: 'IT Business Analyst', icon: 'briefcase' },
     { label: 'Trường', value: 'IUH', icon: 'building' },
     { label: 'Tốt nghiệp', value: 'TODO: nhập thời gian dự kiến tốt nghiệp', icon: 'clock' },
     { label: 'Thực tập', value: 'TODO: nhập thời gian có thể thực tập', icon: 'clock' },
@@ -22,7 +22,7 @@ export const profile = {
   email: 'kimmlienn04@gmail.com',
   linkedin: 'TODO: nhập URL hồ sơ LinkedIn',
   github: 'TODO: nhập URL hồ sơ GitHub',
-  cvPath: '/CV_LeThiKimLien_BA_Intern.pdf',
+  cvPath: '/CV_LeThiKimLien_IT_BA_Intern.pdf',
   zalo: 'https://zalo.me/0966446193',
   zaloLabel: '0966446193',
   facebook: 'https://www.facebook.com/KimmLieenn04?locale=vi_VN',

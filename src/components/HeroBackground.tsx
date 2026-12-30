@@ -7,9 +7,13 @@ type Particle = {
   vy: number
   radius: number
   alpha: number
-  cyan: boolean
+  color: string
   phase: number
   twinkleSpeed: number
+  curvePhase: number
+  curveSpeed: number
+  curveStrength: number
+  trail: boolean
 }
 
 type Point = {
@@ -21,22 +25,36 @@ const linkDistance = 140
 
 function createParticle(width: number, height: number): Particle {
   const angle = Math.random() * Math.PI * 2
-  const speed = 0.035 + Math.random() * 0.11
+  const speed = 0.035 + Math.random() * 0.16
+  const sizeRoll = Math.random()
+  const colorRoll = Math.random()
 
   return {
     x: Math.random() * width,
     y: Math.random() * height,
     vx: Math.cos(angle) * speed,
     vy: Math.sin(angle) * speed,
-    radius: 1 + Math.random(),
-    alpha: 0.15 + Math.random() * 0.25,
-    cyan: Math.random() > 0.68,
+    radius: sizeRoll > 0.9
+      ? 2.6 + Math.random() * 0.5
+      : sizeRoll > 0.58
+        ? 1.8 + Math.random() * 0.6
+        : 1.3 + Math.random() * 0.5,
+    alpha: sizeRoll > 0.9 ? 0.2 + Math.random() * 0.16 : 0.15 + Math.random() * 0.2,
+    color: colorRoll < 0.4
+      ? '121, 231, 242'
+      : colorRoll < 0.75
+        ? '94, 151, 255'
+        : '176, 146, 255',
     phase: Math.random() * Math.PI * 2,
-    twinkleSpeed: 0.003 + Math.random() * 0.006,
+    twinkleSpeed: 0.012 + Math.random() * 0.023,
+    curvePhase: Math.random() * Math.PI * 2,
+    curveSpeed: 0.008 + Math.random() * 0.02,
+    curveStrength: 0.00025 + Math.random() * 0.001,
+    trail: Math.random() > 0.72,
   }
 }
 
-export default function HeroBackground() {
+export default function HeroBackground({ global = false }: { global?: boolean }) {
   const backgroundRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -59,30 +77,35 @@ export default function HeroBackground() {
     let isInView = false
     let frameId = 0
     let pointerFrameId = 0
+    let lastFrameTime = 0
     let pointer: Point | null = null
 
-    const draw = (animate: boolean) => {
+    const draw = (animate: boolean, frameScale = 1) => {
       context.clearRect(0, 0, width, height)
 
       if (animate) {
         particles.forEach((particle) => {
-          particle.phase += particle.twinkleSpeed
+          particle.phase += particle.twinkleSpeed * frameScale
 
           if (pointer && desktopPointerQuery.matches) {
             const dx = particle.x - pointer.x
             const dy = particle.y - pointer.y
             const distance = Math.hypot(dx, dy)
             if (distance > 0 && distance < 170) {
-              const force = (1 - distance / 170) * 0.012
+              const force = (1 - distance / 170) * 0.005 * frameScale
               particle.vx += (dx / distance) * force
               particle.vy += (dy / distance) * force
             }
           }
 
-          particle.vx = Math.max(-0.3, Math.min(0.3, particle.vx * 0.999))
-          particle.vy = Math.max(-0.3, Math.min(0.3, particle.vy * 0.999))
-          particle.x += particle.vx
-          particle.y += particle.vy
+          particle.curvePhase += particle.curveSpeed * frameScale
+          particle.vx += Math.cos(particle.curvePhase) * particle.curveStrength * frameScale
+          particle.vy += Math.sin(particle.curvePhase * 0.83) * particle.curveStrength * frameScale
+          const damping = Math.pow(0.999, frameScale)
+          particle.vx = Math.max(-0.32, Math.min(0.32, particle.vx * damping))
+          particle.vy = Math.max(-0.32, Math.min(0.32, particle.vy * damping))
+          particle.x += particle.vx * frameScale
+          particle.y += particle.vy * frameScale
 
           if (particle.x < 0 || particle.x > width) particle.vx *= -1
           if (particle.y < 0 || particle.y > height) particle.vy *= -1
@@ -93,7 +116,7 @@ export default function HeroBackground() {
 
       for (let first = 0; first < particles.length; first += 1) {
         const particle = particles[first]
-        const color = particle.cyan ? '121, 231, 242' : '159, 180, 255'
+        const color = particle.color
 
         for (let second = first + 1; second < particles.length; second += 1) {
           const other = particles[second]
@@ -109,21 +132,39 @@ export default function HeroBackground() {
           context.stroke()
         }
 
+        if (animate && particle.trail) {
+          context.beginPath()
+          context.moveTo(particle.x - particle.vx * 12, particle.y - particle.vy * 12)
+          context.lineTo(particle.x, particle.y)
+          context.strokeStyle = `rgba(${color}, ${particle.alpha * 0.16})`
+          context.lineWidth = Math.max(0.65, particle.radius * 0.35)
+          context.stroke()
+        }
+
         context.beginPath()
         context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2)
-        const twinkle = 0.72 + (Math.sin(particle.phase) + 1) * 0.14
+        const twinkle = 0.68 + (Math.sin(particle.phase) + 1) * 0.16
         context.fillStyle = `rgba(${color}, ${particle.alpha * twinkle})`
+        if (particle.radius > 2.4) {
+          context.shadowColor = `rgba(${color}, .45)`
+          context.shadowBlur = 7
+        }
         context.fill()
+        context.shadowBlur = 0
       }
     }
 
     const canAnimate = () =>
       !reducedMotionQuery.matches && isInView && !document.hidden
 
-    const animate = () => {
+    const animate = (timestamp: number) => {
       frameId = 0
       if (!canAnimate()) return
-      draw(true)
+      const frameScale = lastFrameTime === 0
+        ? 1
+        : Math.min((timestamp - lastFrameTime) / (1000 / 60), 2.5)
+      lastFrameTime = timestamp
+      draw(true, frameScale)
       frameId = window.requestAnimationFrame(animate)
     }
 
@@ -138,6 +179,7 @@ export default function HeroBackground() {
         window.cancelAnimationFrame(frameId)
         frameId = 0
       }
+      lastFrameTime = 0
     }
 
     const resizeCanvas = () => {
@@ -149,7 +191,10 @@ export default function HeroBackground() {
       canvas.height = Math.round(height * pixelRatio)
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
 
-      const particleCount = window.matchMedia('(max-width: 700px)').matches ? 25 : 60
+      const isMobile = window.matchMedia('(max-width: 700px)').matches
+      const particleCount = global
+        ? isMobile ? 38 : 76
+        : isMobile ? 25 : 60
       particles = particles.slice(0, particleCount)
       while (particles.length < particleCount) {
         particles.push(createParticle(width, height))
@@ -251,19 +296,28 @@ export default function HeroBackground() {
       reducedMotionQuery.removeEventListener('change', updateMotionPreference)
       window.removeEventListener('resize', resizeCanvas)
     }
-  }, [])
+  }, [global])
 
   return (
-    <div className="hero-background" ref={backgroundRef} aria-hidden="true">
-      <span className="hero-galaxy" />
-      <span className="hero-blob hero-blob-violet" />
-      <span className="hero-blob hero-blob-cyan" />
-      <span className="hero-blob hero-blob-blue" />
-      <span className="hero-blob hero-blob-left" />
-      <span className="hero-galaxy-sphere sphere-cyan-top" />
-      <span className="hero-galaxy-sphere sphere-violet-left" />
-      <span className="hero-galaxy-sphere sphere-cyan-bottom" />
-      <span className="hero-galaxy-sphere sphere-blue-right" />
+    <div className={`hero-background${global ? ' hero-background-global' : ''}`} ref={backgroundRef} aria-hidden="true">
+      {!global && (
+        <>
+          <span className="hero-galaxy" />
+          <span className="hero-blob hero-blob-violet" />
+          <span className="hero-blob hero-blob-cyan" />
+          <span className="hero-blob hero-blob-blue" />
+          <span className="hero-blob hero-blob-left" />
+          <span className="hero-galaxy-sphere sphere-cyan-top" />
+          <span className="hero-galaxy-sphere sphere-violet-left" />
+          <span className="hero-galaxy-sphere sphere-cyan-bottom" />
+          <span className="hero-galaxy-sphere sphere-blue-right" />
+          <span className="hero-galaxy-sphere hero-extra-planet hero-extra-planet-one" />
+          <span className="hero-galaxy-sphere hero-extra-planet hero-extra-planet-two" />
+          <span className="hero-galaxy-sphere hero-extra-planet hero-extra-planet-three" />
+          <span className="hero-galaxy-sphere hero-extra-planet hero-extra-planet-four" />
+          <span className="hero-galaxy-sphere hero-extra-planet hero-extra-planet-five" />
+        </>
+      )}
       <canvas className="hero-background-canvas" />
     </div>
   )

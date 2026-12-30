@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
+import HeroBackground from '../components/HeroBackground'
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation()
@@ -29,6 +31,7 @@ export default function MainLayout() {
 
   return (
     <div className={`site-shell${isHome ? '' : ' inner-page'}`}>
+      <HeroBackground global />
       <ScrollToHash />
       <Navbar />
       <motion.main
@@ -39,6 +42,7 @@ export default function MainLayout() {
       >
         <Outlet />
       </motion.main>
+      {pathname !== '/contact' && <Footer />}
     </div>
   )
 }

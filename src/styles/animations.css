@@ -29,13 +29,48 @@
 }
 
 @keyframes hero-orbit-rotate {
-  from { transform: rotate(-14deg); }
-  to { transform: rotate(346deg); }
+  from { transform: rotateX(64deg) rotateZ(-14deg); }
+  to { transform: rotateX(64deg) rotateZ(346deg); }
 }
 
 @keyframes hero-orbit-counter {
-  from { transform: rotate(58deg) scaleX(.8); }
-  to { transform: rotate(418deg) scaleX(.8); }
+  from { transform: rotateY(58deg) rotateX(22deg) rotateZ(18deg); }
+  to { transform: rotateY(58deg) rotateX(22deg) rotateZ(378deg); }
+}
+
+@keyframes hero-extra-planet-one {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(.9); }
+  25% { transform: translate3d(12px, -8px, 0) scale(1.05); }
+  50% { transform: translate3d(19px, 5px, 0) scale(1.1); }
+  75% { transform: translate3d(6px, 12px, 0) scale(.96); }
+}
+
+@keyframes hero-extra-planet-two {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(.92); }
+  25% { transform: translate3d(-11px, -13px, 0) scale(1.1); }
+  50% { transform: translate3d(-20px, -2px, 0) scale(.96); }
+  75% { transform: translate3d(-8px, 9px, 0) scale(1.04); }
+}
+
+@keyframes hero-extra-planet-three {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(.95); }
+  25% { transform: translate3d(10px, -14px, 0) scale(1.08); }
+  50% { transform: translate3d(18px, 0, 0) scale(.92); }
+  75% { transform: translate3d(8px, 13px, 0) scale(1.04); }
+}
+
+@keyframes hero-extra-planet-four {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(.9); }
+  25% { transform: translate3d(-13px, 6px, 0) scale(1.12); }
+  50% { transform: translate3d(-18px, -7px, 0) scale(.96); }
+  75% { transform: translate3d(-7px, -15px, 0) scale(1.06); }
+}
+
+@keyframes hero-extra-planet-five {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(.94); }
+  25% { transform: translate3d(9px, 12px, 0) scale(1.08); }
+  50% { transform: translate3d(20px, 4px, 0) scale(.92); }
+  75% { transform: translate3d(12px, -11px, 0) scale(1.04); }
 }
 
 @keyframes hero-galaxy-turn {
@@ -57,6 +92,11 @@
 @keyframes portfolio-background-drift {
   0% { background-position: 0% 0%, 100% 0%, 0% 100%, center; }
   100% { background-position: 15% 16%, 84% 12%, 18% 83%, center; }
+}
+
+@keyframes expertise-stars-drift {
+  from { background-position: 13px 22px, 71px 63px; }
+  to { background-position: 28px 11px, 54px 79px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
