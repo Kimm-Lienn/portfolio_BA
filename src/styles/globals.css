@@ -1171,10 +1171,12 @@ body { min-width: 0; }
 .expertise-tool-group-heading > span { margin-left: auto; color: #8299c1; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
 .expertise-tool-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .expertise-tool-card {
-  display: grid;
-  gap: 3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   min-width: 0;
-  padding: 10px 11px;
+  min-height: 58px;
+  padding: 8px 10px;
   border: 1px solid rgba(132, 170, 223, .15);
   border-radius: 11px;
   background: rgba(7, 21, 45, .56);
@@ -1183,6 +1185,33 @@ body { min-width: 0; }
 .expertise-tool-card:hover { transform: translateY(-2px); border-color: rgba(111, 218, 234, .42); box-shadow: 0 0 18px rgba(79, 181, 226, .1); }
 .expertise-tool-card strong { overflow-wrap: anywhere; color: #e8f0ff; font-size: 12px; font-weight: 650; }
 .expertise-tool-card > span { color: #96a9c8; font-size: 10px; line-height: 1.4; }
+.expertise-tool-card:has(.expertise-tool-icon) { display: flex; }
+.expertise-tool-icon {
+  display: grid;
+  flex: 0 0 38px;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  color: #263248;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(1, 8, 24, .14);
+}
+.expertise-tool-logo { width: 22px; height: 22px; }
+.expertise-tool-logo-figma { width: 16px; height: 24px; }
+.expertise-tool-logo-drawio { color: #4368b2; }
+.expertise-tool-logo-postman { color: #f26836; }
+.expertise-tool-logo-github { color: #263248; }
+.expertise-tool-logo-word {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 2px solid #2b579a;
+  border-radius: 6px;
+  color: #2b579a;
+  font: 800 16px/1 var(--heading);
+}
 .expertise-tool-note { margin: 0; color: #a3b2cc; font-size: 12px; line-height: 1.5; }
 .expertise-foundation-list { display: grid; }
 .expertise-foundation-row { display: flex; align-items: flex-start; gap: 11px; padding: 10px 0; color: #9de7ef; }

@@ -87,8 +87,14 @@ export const technologyGroups = [
   {
     title: 'Business Analysis',
     label: 'BA',
-    note: 'Chưa có công cụ BA cụ thể được xác nhận để hiển thị.',
-    items: [],
+    note: undefined,
+    items: [
+      { name: 'Figma', state: undefined, tool: 'figma' },
+      { name: 'Draw.io', state: undefined, tool: 'drawio' },
+      { name: 'Microsoft Word', state: undefined, tool: 'word' },
+      { name: 'Postman', state: undefined, tool: 'postman' },
+      { name: 'GitHub', state: undefined, tool: 'github' },
+    ],
   },
   {
     title: 'Technical',
